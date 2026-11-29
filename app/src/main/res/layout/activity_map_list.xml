@@ -12,10 +12,10 @@
         android:id="@+id/mapList"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.5"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.5" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/mapTitleText"
@@ -23,23 +23,23 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Select a holiday location"
+        android:textColor="@color/planner_teal"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="@color/planner_teal"
         app:layout_constraintTop_toBottomOf="@id/mapList"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintStart_toStartOf="@id/mapList"
+        app:layout_constraintEnd_toEndOf="@id/mapList" />
 
     <TextView
         android:id="@+id/mapDescText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:textSize="16sp"
         android:textColor="@color/planner_secondary"
+        android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/mapTitleText"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintStart_toStartOf="@id/mapTitleText"
+        app:layout_constraintEnd_toEndOf="@id/mapTitleText" />
 
     <ImageView
         android:id="@+id/mapImageView"
@@ -50,32 +50,32 @@
         android:scaleType="centerCrop"
         android:contentDescription="Selected holiday image"
         app:layout_constraintTop_toBottomOf="@id/mapDescText"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/editTripButton" />
+        app:layout_constraintBottom_toTopOf="@id/editTripButton"
+        app:layout_constraintStart_toStartOf="@id/mapDescText"
+        app:layout_constraintEnd_toEndOf="@id/mapDescText" />
 
     <Button
         android:id="@+id/editTripButton"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         android:layout_marginBottom="8dp"
         android:text="Edit Holiday"
         android:enabled="false"
         android:backgroundTint="@color/planner_teal"
         android:textColor="@color/planner_white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/returnButton" />
+        app:layout_constraintBottom_toTopOf="@id/returnButton"
+        app:layout_constraintStart_toStartOf="@id/mapImageView"
+        app:layout_constraintEnd_toEndOf="@id/mapImageView" />
 
     <Button
         android:id="@+id/returnButton"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         android:text="Return"
         android:backgroundTint="@color/planner_teal"
         android:textColor="@color/planner_white"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
