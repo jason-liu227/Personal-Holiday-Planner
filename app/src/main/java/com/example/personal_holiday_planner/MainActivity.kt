@@ -72,6 +72,13 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        findViewById<Button>(R.id.viewMapButton).setOnClickListener {
+            Timber.d("View Holiday Map button clicked")
+            val intent = Intent(this, MapListActivity::class.java)
+
+            startActivity(intent)
+        }
+
         settingsButton.setOnClickListener {
             val currentMode = AppCompatDelegate.getDefaultNightMode()
 

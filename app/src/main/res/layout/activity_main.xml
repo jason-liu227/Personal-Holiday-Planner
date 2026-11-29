@@ -58,6 +58,15 @@
             android:text="Plan Trip"
             android:textColor="@color/planner_white" />
 
+        <Button
+            android:id="@+id/viewMapButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:text="View Holiday Map"
+            android:backgroundTint="@color/planner_teal"
+            android:textColor="@color/planner_white" />
+
     </LinearLayout>
 
     <LinearLayout
