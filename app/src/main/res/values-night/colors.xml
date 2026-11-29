@@ -6,4 +6,5 @@
     <color name="planner_secondary">#B0BEC5</color>
     <color name="planner_navigation_background">#121212</color>
     <color name="planner_navigation_text">#4DB6AC</color>
+    <color name="planner_card_background">#121212</color>
 </resources>

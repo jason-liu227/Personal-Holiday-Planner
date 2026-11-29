@@ -23,7 +23,7 @@
         android:layout_width="0dp"
         android:layout_height="56dp"
         android:backgroundTint="@color/planner_teal"
-        android:text="Use This Location"
+        android:text="@string/use_this_location"
         android:textColor="@color/planner_white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="@id/map"

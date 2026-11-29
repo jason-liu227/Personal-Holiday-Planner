@@ -1,3 +1,41 @@
 <resources>
-    <string name="app_name">Personal-Holiday-Planner</string>
+
+    <string name="app_name">Personal Holiday Planner</string>
+
+    <string name="home_title">Personal Holiday Planner</string>
+    <string name="home_subtitle">Your next adventure awaits!</string>
+    <string name="holiday_logo">Holiday Planner Logo</string>
+    <string name="view_trips">View Trips</string>
+    <string name="add_trip">Add Trip</string>
+    <string name="view_map">View Map</string>
+    <string name="nav_view">☷\nView</string>
+    <string name="nav_add">+\nAdd</string>
+    <string name="nav_settings">⚙\nSettings</string>
+
+    <string name="plan_trip">Plan Trip</string>
+    <string name="holiday_image_preview">Holiday image preview</string>
+    <string name="choose_image">Choose Image</string>
+    <string name="destination">Destination</string>
+    <string name="select_holiday_location">Select Holiday Location</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="budget">Budget (€)</string>
+    <string name="select_start_date">Select Start Date</string>
+    <string name="select_end_date">Select End Date</string>
+    <string name="save_trip">Save Trip</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="planned_trips">Planned Trips</string>
+    <string name="return_button">Return</string>
+
+    <string name="holiday_image">Holiday image</string>
+    <string name="holiday_dates">Holiday dates</string>
+    <string name="holiday_budget">Budget</string>
+
+    <string name="use_this_location">Use This Location</string>
+
+    <string name="select_map_location">Select a holiday location</string>
+    <string name="selected_holiday_image">Selected holiday image</string>
+    <string name="edit_holiday">Edit Holiday</string>
+
 </resources>
