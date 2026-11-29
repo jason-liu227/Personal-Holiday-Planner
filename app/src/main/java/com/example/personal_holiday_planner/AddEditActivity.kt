@@ -14,6 +14,7 @@ import android.content.Intent
 import android.app.DatePickerDialog
 import java.util.Calendar
 import java.util.Locale
+import java.text.SimpleDateFormat
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -142,7 +143,17 @@ class AddEditActivity : AppCompatActivity() {
 
     private fun showDatePicker(dateInput: EditText) {
 
-        val calendar = Calendar.getInstance()
+        val calendar = parseDate(dateInput.text.toString())
+            ?: Calendar.getInstance()
+
+        val startDate = parseDate(startDateInput.text.toString())
+
+        // Ensure the end date picker opens on a valid date
+        if (dateInput == endDateInput && startDate != null) {
+            if (calendar.before(startDate)) {
+                calendar.timeInMillis = startDate.timeInMillis
+            }
+        }
 
         val year = calendar.get(Calendar.YEAR)
         val month = calendar.get(Calendar.MONTH)
@@ -160,13 +171,48 @@ class AddEditActivity : AppCompatActivity() {
                     selectedDay
                 )
                 dateInput.setText(selectedDate)
+
+                // Clear the end date if it is before the new start date
+                if (dateInput == startDateInput) {
+
+                    val endDate = endDateInput.text.toString()
+
+                    if (endDate.isNotEmpty() && endDate < selectedDate) {
+
+                        endDateInput.text.clear()
+
+                        Timber.d("Invalid end date cleared")
+                    }
+                }
                 Timber.d("Date selected: $selectedDate")
             },
             year,
             month,
             day
         )
+        // Prevent end dates before the start date
+        if (dateInput == endDateInput && startDate != null) {
+            datePicker.datePicker.minDate = startDate.timeInMillis
+        }
         datePicker.show()
+    }
+
+    private fun parseDate(date: String): Calendar? {
+
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        formatter.isLenient = false
+        return try {
+            val parsedDate = formatter.parse(date)
+            if (parsedDate != null) {
+                Calendar.getInstance().apply {
+                    time = parsedDate
+                }
+            } else {
+                null
+            }
+        } catch (e: java.text.ParseException) {
+            null
+        }
     }
 
     private fun loadExistingTrip(id: Long) {
