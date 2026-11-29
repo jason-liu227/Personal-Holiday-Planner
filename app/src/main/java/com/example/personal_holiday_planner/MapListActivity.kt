@@ -1,21 +1,18 @@
-
 package com.example.personal_holiday_planner
 
+import com.example.personal_holiday_planner.models.TripModel
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-
-import com.example.personal_holiday_planner.models.TripModel
-
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.CopyrightOverlay
-
+import android.widget.Button
 import timber.log.Timber
 
 class MapListActivity : AppCompatActivity() {
@@ -50,6 +47,10 @@ class MapListActivity : AppCompatActivity() {
         // Load holiday trips
         loadMarkers()
 
+        findViewById<Button>(R.id.returnButton).setOnClickListener {
+            Timber.d("Returning from MapListActivity")
+            finish()
+        }
         Timber.d("MapListActivity opened")
     }
 
