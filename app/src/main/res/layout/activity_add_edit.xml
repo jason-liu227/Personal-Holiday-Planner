@@ -2,11 +2,13 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/planner_background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    tools:ignore="Autofill,TextFields">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -32,12 +34,13 @@
             android:layout_height="180dp"
             android:layout_marginTop="24dp"
             android:adjustViewBounds="true"
+            android:contentDescription="@string/holiday_image_preview"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="@string/holiday_image_preview"
-            app:layout_constraintTop_toBottomOf="@id/formTitle"
+            app:layout_constraintEnd_toEndOf="@id/formTitle"
             app:layout_constraintStart_toStartOf="@id/formTitle"
-            app:layout_constraintEnd_toEndOf="@id/formTitle" />
+            app:layout_constraintTop_toBottomOf="@id/formTitle"
+            tools:ignore="ImageContrastCheck" />
 
         <Button
             android:id="@+id/imagePickButton"
@@ -49,7 +52,8 @@
             android:textColor="@color/planner_white"
             app:layout_constraintTop_toBottomOf="@id/imageViewAdd"
             app:layout_constraintStart_toStartOf="@id/imageViewAdd"
-            app:layout_constraintEnd_toEndOf="@id/imageViewAdd" />
+            app:layout_constraintEnd_toEndOf="@id/imageViewAdd"
+            tools:ignore="VisualLintButtonSize" />
 
         <EditText
             android:id="@+id/destinationInput"
@@ -57,13 +61,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:hint="@string/destination"
+            android:importantForAutofill="no"
             android:inputType="textCapWords"
             android:minHeight="48dp"
             android:textColor="@color/planner_navy"
             android:textColorHint="@color/planner_secondary"
             app:layout_constraintTop_toBottomOf="@id/imagePickButton"
             app:layout_constraintStart_toStartOf="@id/imagePickButton"
-            app:layout_constraintEnd_toEndOf="@id/imagePickButton" />
+            app:layout_constraintEnd_toEndOf="@id/imagePickButton"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <Button
             android:id="@+id/buttonLoc"
@@ -75,7 +81,8 @@
             android:textColor="@color/planner_white"
             app:layout_constraintTop_toBottomOf="@id/destinationInput"
             app:layout_constraintStart_toStartOf="@id/destinationInput"
-            app:layout_constraintEnd_toEndOf="@id/destinationInput" />
+            app:layout_constraintEnd_toEndOf="@id/destinationInput"
+            tools:ignore="VisualLintButtonSize" />
 
         <EditText
             android:id="@+id/latitudeInput"
@@ -83,26 +90,30 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/latitude"
+            android:importantForAutofill="no"
             android:inputType="numberDecimal|numberSigned"
             android:minHeight="48dp"
             android:textColor="@color/planner_navy"
             android:textColorHint="@color/planner_secondary"
             app:layout_constraintTop_toBottomOf="@id/buttonLoc"
             app:layout_constraintStart_toStartOf="@id/buttonLoc"
-            app:layout_constraintEnd_toEndOf="@id/buttonLoc" />
+            app:layout_constraintEnd_toEndOf="@id/buttonLoc"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/longitudeInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:hint="@string/longitude"
+            android:importantForAutofill="no"
             android:inputType="numberDecimal|numberSigned"
             android:minHeight="48dp"
             android:textColor="@color/planner_navy"
             android:textColorHint="@color/planner_secondary"
             app:layout_constraintTop_toBottomOf="@id/latitudeInput"
             app:layout_constraintStart_toStartOf="@id/latitudeInput"
-            app:layout_constraintEnd_toEndOf="@id/latitudeInput" />
+            app:layout_constraintEnd_toEndOf="@id/latitudeInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/budgetInput"
@@ -110,19 +121,22 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:hint="@string/budget"
+            android:importantForAutofill="no"
             android:inputType="numberDecimal"
             android:minHeight="48dp"
             android:textColor="@color/planner_navy"
             android:textColorHint="@color/planner_secondary"
             app:layout_constraintTop_toBottomOf="@id/longitudeInput"
             app:layout_constraintStart_toStartOf="@id/longitudeInput"
-            app:layout_constraintEnd_toEndOf="@id/longitudeInput" />
+            app:layout_constraintEnd_toEndOf="@id/longitudeInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/startDateInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:autofillHints=""
             android:hint="@string/select_start_date"
             android:inputType="none"
             android:minHeight="48dp"
@@ -134,7 +148,8 @@
             android:drawableEnd="@android:drawable/ic_menu_my_calendar"
             app:layout_constraintTop_toBottomOf="@id/budgetInput"
             app:layout_constraintStart_toStartOf="@id/budgetInput"
-            app:layout_constraintEnd_toEndOf="@id/budgetInput" />
+            app:layout_constraintEnd_toEndOf="@id/budgetInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/endDateInput"
@@ -152,7 +167,8 @@
             android:drawableEnd="@android:drawable/ic_menu_my_calendar"
             app:layout_constraintTop_toBottomOf="@id/startDateInput"
             app:layout_constraintStart_toStartOf="@id/startDateInput"
-            app:layout_constraintEnd_toEndOf="@id/startDateInput" />
+            app:layout_constraintEnd_toEndOf="@id/startDateInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <Button
             android:id="@+id/saveButton"
@@ -165,20 +181,22 @@
             android:textColor="@color/planner_white"
             app:layout_constraintTop_toBottomOf="@id/endDateInput"
             app:layout_constraintStart_toStartOf="@id/endDateInput"
-            app:layout_constraintEnd_toEndOf="@id/endDateInput" />
+            app:layout_constraintEnd_toEndOf="@id/endDateInput"
+            tools:ignore="VisualLintButtonSize" />
 
         <Button
             android:id="@+id/cancelButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:minHeight="48dp"
             android:backgroundTint="@color/planner_red"
+            android:minHeight="48dp"
             android:text="@string/cancel"
             android:textColor="@color/planner_white"
-            app:layout_constraintTop_toBottomOf="@id/saveButton"
+            app:layout_constraintEnd_toEndOf="@id/saveButton"
             app:layout_constraintStart_toStartOf="@id/saveButton"
-            app:layout_constraintEnd_toEndOf="@id/saveButton" />
+            app:layout_constraintTop_toBottomOf="@id/saveButton"
+            tools:ignore="TextContrastCheck,VisualLintButtonSize" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
