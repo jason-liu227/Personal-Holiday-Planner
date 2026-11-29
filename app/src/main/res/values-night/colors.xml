@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="planner_background">#000000</color>
+    <color name="planner_navy">#ECEFF1</color>
+    <color name="planner_secondary">#B0BEC5</color>
+    <color name="planner_navigation_background">#121212</color>
+    <color name="planner_navigation_text">#4DB6AC</color>
+    <color name="planner_card_background">#121212</color>
+</resources>

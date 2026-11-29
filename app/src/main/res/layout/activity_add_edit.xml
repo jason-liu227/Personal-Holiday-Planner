@@ -1,154 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/planner_background">
+    android:background="@color/planner_background"
+    android:fillViewport="true"
+    tools:ignore="Autofill,TextFields">
 
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/formTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:text="@string/plan_trip"
+            android:textAlignment="center"
+            android:textColor="@color/planner_teal"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-            <TextView
-                android:id="@+id/formTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="Plan Trip"
-                android:textAlignment="center"
-                android:textColor="@color/planner_teal"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/imageViewAdd"
+            android:layout_width="0dp"
+            android:layout_height="180dp"
+            android:layout_marginTop="24dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/holiday_image_preview"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_gallery"
+            app:layout_constraintEnd_toEndOf="@id/formTitle"
+            app:layout_constraintStart_toStartOf="@id/formTitle"
+            app:layout_constraintTop_toBottomOf="@id/formTitle"
+            tools:ignore="ImageContrastCheck" />
 
-            <ImageView
-                android:id="@+id/imageViewAdd"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:adjustViewBounds="true"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery"
-                android:contentDescription="Holiday image preview" />
+        <Button
+            android:id="@+id/imagePickButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/planner_teal"
+            android:text="@string/choose_image"
+            android:textColor="@color/planner_white"
+            app:layout_constraintTop_toBottomOf="@id/imageViewAdd"
+            app:layout_constraintStart_toStartOf="@id/imageViewAdd"
+            app:layout_constraintEnd_toEndOf="@id/imageViewAdd"
+            tools:ignore="VisualLintButtonSize" />
 
-            <Button
-                android:id="@+id/imagePickButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
-                android:backgroundTint="@color/planner_teal"
-                android:text="Choose Image"
-                android:textColor="@color/planner_white" />
+        <EditText
+            android:id="@+id/destinationInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:hint="@string/destination"
+            android:importantForAutofill="no"
+            android:inputType="textCapWords"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            app:layout_constraintTop_toBottomOf="@id/imagePickButton"
+            app:layout_constraintStart_toStartOf="@id/imagePickButton"
+            app:layout_constraintEnd_toEndOf="@id/imagePickButton"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/destinationInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Destination"
-                android:inputType="textCapWords"
-                android:minHeight="48dp"
-                android:textColor="#000000" />
+        <Button
+            android:id="@+id/buttonLoc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/planner_teal"
+            android:text="@string/select_holiday_location"
+            android:textColor="@color/planner_white"
+            app:layout_constraintTop_toBottomOf="@id/destinationInput"
+            app:layout_constraintStart_toStartOf="@id/destinationInput"
+            app:layout_constraintEnd_toEndOf="@id/destinationInput"
+            tools:ignore="VisualLintButtonSize" />
 
-            <Button
-                android:id="@+id/buttonLoc"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/planner_teal"
-                android:text="Select Holiday Location"
-                android:textColor="@color/planner_white" />
+        <EditText
+            android:id="@+id/latitudeInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/latitude"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal|numberSigned"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            app:layout_constraintTop_toBottomOf="@id/buttonLoc"
+            app:layout_constraintStart_toStartOf="@id/buttonLoc"
+            app:layout_constraintEnd_toEndOf="@id/buttonLoc"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/latitudeInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="Latitude"
-                android:inputType="numberDecimal|numberSigned"
-                android:minHeight="48dp"
-                android:textColor="#000000" />
+        <EditText
+            android:id="@+id/longitudeInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/longitude"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal|numberSigned"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            app:layout_constraintTop_toBottomOf="@id/latitudeInput"
+            app:layout_constraintStart_toStartOf="@id/latitudeInput"
+            app:layout_constraintEnd_toEndOf="@id/latitudeInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/longitudeInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Longitude"
-                android:inputType="numberDecimal|numberSigned"
-                android:minHeight="48dp"
-                android:textColor="#000000" />
+        <EditText
+            android:id="@+id/budgetInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/budget"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            app:layout_constraintTop_toBottomOf="@id/longitudeInput"
+            app:layout_constraintStart_toStartOf="@id/longitudeInput"
+            app:layout_constraintEnd_toEndOf="@id/longitudeInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/budgetInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Budget (€)"
-                android:inputType="numberDecimal"
-                android:minHeight="48dp"
-                android:textColor="#000000" />
+        <EditText
+            android:id="@+id/startDateInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:autofillHints=""
+            android:hint="@string/select_start_date"
+            android:inputType="none"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+            app:layout_constraintTop_toBottomOf="@id/budgetInput"
+            app:layout_constraintStart_toStartOf="@id/budgetInput"
+            app:layout_constraintEnd_toEndOf="@id/budgetInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/startDateInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Select Start Date"
-                android:inputType="none"
-                android:minHeight="48dp"
-                android:textColor="#000000"
-                android:focusable="false"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:drawableEnd="@android:drawable/ic_menu_my_calendar" />
+        <EditText
+            android:id="@+id/endDateInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/select_end_date"
+            android:inputType="none"
+            android:minHeight="48dp"
+            android:textColor="@color/planner_navy"
+            android:textColorHint="@color/planner_secondary"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+            app:layout_constraintTop_toBottomOf="@id/startDateInput"
+            app:layout_constraintStart_toStartOf="@id/startDateInput"
+            app:layout_constraintEnd_toEndOf="@id/startDateInput"
+            tools:ignore="VisualLintTextFieldSize" />
 
-            <EditText
-                android:id="@+id/endDateInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:hint="Select End Date"
-                android:inputType="none"
-                android:minHeight="48dp"
-                android:textColor="#000000"
-                android:focusable="false"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:drawableEnd="@android:drawable/ic_menu_my_calendar"/>
+        <Button
+            android:id="@+id/saveButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:backgroundTint="@color/planner_teal"
+            android:text="@string/save_trip"
+            android:textColor="@color/planner_white"
+            app:layout_constraintTop_toBottomOf="@id/endDateInput"
+            app:layout_constraintStart_toStartOf="@id/endDateInput"
+            app:layout_constraintEnd_toEndOf="@id/endDateInput"
+            tools:ignore="VisualLintButtonSize" />
 
-            <Button
-                android:id="@+id/saveButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:minHeight="48dp"
-                android:backgroundTint="@color/planner_teal"
-                android:text="Save Trip"
-                android:textColor="@color/planner_white" />
+        <Button
+            android:id="@+id/cancelButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/planner_red"
+            android:minHeight="48dp"
+            android:text="@string/cancel"
+            android:textColor="@color/planner_white"
+            app:layout_constraintEnd_toEndOf="@id/saveButton"
+            app:layout_constraintStart_toStartOf="@id/saveButton"
+            app:layout_constraintTop_toBottomOf="@id/saveButton"
+            tools:ignore="TextContrastCheck,VisualLintButtonSize" />
 
-            <Button
-                android:id="@+id/cancelButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:backgroundTint="@color/planner_red"
-                android:text="Cancel"
-                android:textColor="@color/planner_white" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-
-        </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
