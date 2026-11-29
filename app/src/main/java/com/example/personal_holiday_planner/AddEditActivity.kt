@@ -11,6 +11,9 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import android.net.Uri
 import android.content.Intent
+import android.app.DatePickerDialog
+import java.util.Calendar
+import java.util.Locale
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -44,6 +47,7 @@ class AddEditActivity : AppCompatActivity() {
                 Timber.d("Holiday image selected")
             }
         }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -124,6 +128,35 @@ class AddEditActivity : AppCompatActivity() {
         } else {
             Timber.d("Creating a new holiday trip")
         }
+    }
+
+    private fun showDatePicker(dateInput: EditText) {
+
+        val calendar = Calendar.getInstance()
+
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val datePicker = DatePickerDialog(
+            this,
+            { _, selectedYear, selectedMonth, selectedDay ->
+
+                val selectedDate = String.format(
+                    Locale.US,
+                    "%04d-%02d-%02d",
+                    selectedYear,
+                    selectedMonth + 1,
+                    selectedDay
+                )
+                dateInput.setText(selectedDate)
+                Timber.d("Date selected: $selectedDate")
+            },
+            year,
+            month,
+            day
+        )
+        datePicker.show()
     }
 
     private fun loadExistingTrip(id: Long) {
