@@ -14,6 +14,7 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.CopyrightOverlay
 import android.widget.Button
 import timber.log.Timber
+import org.osmdroid.util.BoundingBox
 
 class MapListActivity : AppCompatActivity() {
 
@@ -103,15 +104,28 @@ class MapListActivity : AppCompatActivity() {
         }
 
         // Centre map on first holiday
-        trips.firstOrNull()?.let { first ->
-
+        // Automatically zoom to show all holiday markers
+        if (trips.size == 1) {
+            val first = trips.first()
             mapView.controller.setZoom(12.0)
-
             mapView.controller.setCenter(
                 GeoPoint(first.latitude, first.longitude)
             )
-        }
+        } else {
+            val points = trips.map { trip ->
+                GeoPoint(trip.latitude, trip.longitude)
+            }
+            val boundingBox = BoundingBox.fromGeoPoints(points)
+            mapView.post {
 
+                mapView.zoomToBoundingBox(
+                    boundingBox,
+                    false,
+                    100
+                )
+                Timber.d("Map zoomed to show all holiday markers")
+            }
+        }
         mapView.invalidate()
     }
 
