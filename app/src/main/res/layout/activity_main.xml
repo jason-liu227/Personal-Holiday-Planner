@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainTitle"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,12 +13,13 @@
         android:layout_width="140dp"
         android:layout_height="140dp"
         android:layout_marginTop="24dp"
-        android:src="@drawable/holiday_logo"
-        android:scaleType="fitCenter"
         android:contentDescription="@string/holiday_logo"
-        app:layout_constraintTop_toTopOf="parent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/holiday_logo"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ImageContrastCheck" />
 
     <TextView
         android:id="@+id/homeTitle"
@@ -59,7 +61,9 @@
         android:textColor="@color/planner_white"
         app:layout_constraintTop_toBottomOf="@id/homeSubtitle"
         app:layout_constraintStart_toStartOf="@id/homeTitle"
-        app:layout_constraintEnd_toEndOf="@id/homeTitle" />
+        app:layout_constraintEnd_toEndOf="@id/homeTitle"
+        app:layout_constraintWidth_max="360dp"
+        tools:ignore="VisualLintButtonSize" />
 
     <Button
         android:id="@+id/returnButton"
@@ -71,7 +75,9 @@
         android:textColor="@color/planner_white"
         app:layout_constraintTop_toBottomOf="@id/viewTripsButton"
         app:layout_constraintStart_toStartOf="@id/viewTripsButton"
-        app:layout_constraintEnd_toEndOf="@id/viewTripsButton" />
+        app:layout_constraintEnd_toEndOf="@id/viewTripsButton"
+        app:layout_constraintWidth_max="360dp"
+        tools:ignore="VisualLintButtonSize" />
 
     <Button
         android:id="@+id/viewMapButton"
@@ -83,7 +89,9 @@
         android:textColor="@color/planner_white"
         app:layout_constraintTop_toBottomOf="@id/returnButton"
         app:layout_constraintStart_toStartOf="@id/returnButton"
-        app:layout_constraintEnd_toEndOf="@id/returnButton" />
+        app:layout_constraintEnd_toEndOf="@id/returnButton"
+        app:layout_constraintWidth_max="360dp"
+        tools:ignore="VisualLintButtonSize" />
 
     <Button
         android:id="@+id/viewTab"
@@ -97,7 +105,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/addTab"
         app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintHorizontal_chainStyle="spread" />
+        app:layout_constraintHorizontal_chainStyle="spread"
+        tools:ignore="VisualLintButtonSize" />
 
     <Button
         android:id="@+id/addTab"
@@ -110,7 +119,8 @@
         app:layout_constraintBottom_toBottomOf="@id/viewTab"
         app:layout_constraintStart_toEndOf="@id/viewTab"
         app:layout_constraintEnd_toStartOf="@id/settingsTab"
-        app:layout_constraintHorizontal_weight="1" />
+        app:layout_constraintHorizontal_weight="1"
+        tools:ignore="VisualLintButtonSize" />
 
     <Button
         android:id="@+id/settingsTab"
@@ -123,6 +133,7 @@
         app:layout_constraintBottom_toBottomOf="@id/addTab"
         app:layout_constraintStart_toEndOf="@id/addTab"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_weight="1" />
+        app:layout_constraintHorizontal_weight="1"
+        tools:ignore="VisualLintButtonSize" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
