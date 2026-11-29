@@ -57,6 +57,18 @@ class MapListActivity : AppCompatActivity() {
 
         val trips = AppData.bookedTrips.findAll()
 
+        if (trips.isEmpty()) {
+            txtTitle.text = "No holidays planned"
+            txtDescription.text = "Add a holiday to view it on the map."
+            imgPlace.setImageDrawable(null)
+            mapView.controller.setZoom(12.0)
+            mapView.controller.setCenter(
+                GeoPoint(52.245954, -7.139539)
+            )
+            Timber.d("No saved holidays to display")
+            return
+        }
+
         trips.forEach { trip ->
 
             val position = GeoPoint(
