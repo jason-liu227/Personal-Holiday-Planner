@@ -11,6 +11,10 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import android.net.Uri
 import android.content.Intent
+import android.app.DatePickerDialog
+import java.util.Calendar
+import java.util.Locale
+import java.text.SimpleDateFormat
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -44,6 +48,7 @@ class AddEditActivity : AppCompatActivity() {
                 Timber.d("Holiday image selected")
             }
         }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -61,6 +66,16 @@ class AddEditActivity : AppCompatActivity() {
             .setOnClickListener {
                 imagePicker.launch(arrayOf("image/*"))
             }
+
+        // Start date picker
+        startDateInput.setOnClickListener {
+            showDatePicker(startDateInput)
+        }
+
+        // End date picker
+        endDateInput.setOnClickListener {
+            showDatePicker(endDateInput)
+        }
 
         val saveButton = findViewById<Button>(R.id.saveButton)
         val cancelButton = findViewById<Button>(R.id.cancelButton)
@@ -123,6 +138,80 @@ class AddEditActivity : AppCompatActivity() {
             loadExistingTrip(editingId!!)
         } else {
             Timber.d("Creating a new holiday trip")
+        }
+    }
+
+    private fun showDatePicker(dateInput: EditText) {
+
+        val calendar = parseDate(dateInput.text.toString())
+            ?: Calendar.getInstance()
+
+        val startDate = parseDate(startDateInput.text.toString())
+
+        // Ensure the end date picker opens on a valid date
+        if (dateInput == endDateInput && startDate != null) {
+            if (calendar.before(startDate)) {
+                calendar.timeInMillis = startDate.timeInMillis
+            }
+        }
+
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+        val datePicker = DatePickerDialog(
+            this,
+            { _, selectedYear, selectedMonth, selectedDay ->
+
+                val selectedDate = String.format(
+                    Locale.US,
+                    "%04d-%02d-%02d",
+                    selectedYear,
+                    selectedMonth + 1,
+                    selectedDay
+                )
+                dateInput.setText(selectedDate)
+
+                // Clear the end date if it is before the new start date
+                if (dateInput == startDateInput) {
+
+                    val endDate = endDateInput.text.toString()
+
+                    if (endDate.isNotEmpty() && endDate < selectedDate) {
+
+                        endDateInput.text.clear()
+
+                        Timber.d("Invalid end date cleared")
+                    }
+                }
+                Timber.d("Date selected: $selectedDate")
+            },
+            year,
+            month,
+            day
+        )
+        // Prevent end dates before the start date
+        if (dateInput == endDateInput && startDate != null) {
+            datePicker.datePicker.minDate = startDate.timeInMillis
+        }
+        datePicker.show()
+    }
+
+    private fun parseDate(date: String): Calendar? {
+
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        formatter.isLenient = false
+        return try {
+            val parsedDate = formatter.parse(date)
+            if (parsedDate != null) {
+                Calendar.getInstance().apply {
+                    time = parsedDate
+                }
+            } else {
+                null
+            }
+        } catch (e: java.text.ParseException) {
+            null
         }
     }
 
