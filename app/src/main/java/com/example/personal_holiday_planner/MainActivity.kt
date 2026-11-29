@@ -11,6 +11,7 @@ import android.content.res.Configuration
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import timber.log.Timber
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +25,7 @@ class MainActivity : AppCompatActivity() {
             else AppCompatDelegate.MODE_NIGHT_NO
         )
 
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         if (Timber.treeCount == 0) {
             Timber.plant(Timber.DebugTree())

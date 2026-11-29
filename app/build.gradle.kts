@@ -44,4 +44,5 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("com.google.code.gson:gson:2.13.2")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }
