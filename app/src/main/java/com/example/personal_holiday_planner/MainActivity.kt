@@ -14,6 +14,16 @@ import timber.log.Timber
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        val darkMode = getSharedPreferences(
+            "planner_settings", MODE_PRIVATE
+        ).getBoolean("dark_mode", false)
+
+        AppCompatDelegate.setDefaultNightMode(
+            if (darkMode) AppCompatDelegate.MODE_NIGHT_YES
+            else AppCompatDelegate.MODE_NIGHT_NO
+        )
+
         super.onCreate(savedInstanceState)
         if (Timber.treeCount == 0) {
             Timber.plant(Timber.DebugTree())
@@ -36,15 +46,6 @@ class MainActivity : AppCompatActivity() {
         val viewTab = findViewById<Button>(R.id.viewTab)
 
         val addTab = findViewById<Button>(R.id.addTab)
-
-        val darkMode = getSharedPreferences(
-            "planner_settings", MODE_PRIVATE
-        ).getBoolean("dark_mode", false)
-
-        AppCompatDelegate.setDefaultNightMode(
-            if (darkMode) AppCompatDelegate.MODE_NIGHT_YES
-            else AppCompatDelegate.MODE_NIGHT_NO
-        )
 
         val settingsButton = findViewById<Button>(R.id.settingsTab)
 

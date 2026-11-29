@@ -7,109 +7,122 @@
     android:layout_height="match_parent"
     android:background="@color/planner_background">
 
-    <LinearLayout
-        android:id="@+id/homeContent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp"
+    <ImageView
+        android:id="@+id/holidayLogo"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="24dp"
+        android:src="@drawable/holiday_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="Holiday Planner Logo"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Top settings button -->
+    <TextView
+        android:id="@+id/homeTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:text="Personal Holiday Planner"
+        android:textAlignment="center"
+        android:textColor="@color/planner_teal"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/holidayLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Personal Holiday Planner"
-            android:textAlignment="center"
-            android:textColor="@color/planner_teal"
-            android:textSize="28sp"
-            android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Your next adventure awaits!"
-            android:textAlignment="center"
-            android:textColor="@color/planner_secondary"
-            android:textSize="16sp" />
+    <TextView
+        android:id="@+id/homeSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Your next adventure awaits!"
+        android:textAlignment="center"
+        android:textColor="@color/planner_secondary"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/homeTitle"
+        app:layout_constraintStart_toStartOf="@id/homeTitle"
+        app:layout_constraintEnd_toEndOf="@id/homeTitle" />
 
-        <Button
-            android:id="@+id/viewTripsButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="@color/planner_teal"
-            android:text="View Planned Trips"
-            android:textColor="@color/planner_white" />
+    <Button
+        android:id="@+id/viewTripsButton"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="@color/planner_teal"
+        android:text="View Planned Trips"
+        android:textColor="@color/planner_white"
+        app:layout_constraintTop_toBottomOf="@id/homeSubtitle"
+        app:layout_constraintStart_toStartOf="@id/homeTitle"
+        app:layout_constraintEnd_toEndOf="@id/homeTitle" />
 
-        <Button
-            android:id="@+id/returnButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="@color/planner_teal"
-            android:text="Plan Trip"
-            android:textColor="@color/planner_white" />
+    <Button
+        android:id="@+id/returnButton"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/planner_teal"
+        android:text="Plan Trip"
+        android:textColor="@color/planner_white"
+        app:layout_constraintTop_toBottomOf="@id/viewTripsButton"
+        app:layout_constraintStart_toStartOf="@id/viewTripsButton"
+        app:layout_constraintEnd_toEndOf="@id/viewTripsButton" />
 
-        <Button
-            android:id="@+id/viewMapButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:text="View Holiday Map"
-            android:backgroundTint="@color/planner_teal"
-            android:textColor="@color/planner_white" />
+    <Button
+        android:id="@+id/viewMapButton"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/planner_teal"
+        android:text="View Holiday Map"
+        android:textColor="@color/planner_white"
+        app:layout_constraintTop_toBottomOf="@id/returnButton"
+        app:layout_constraintStart_toStartOf="@id/returnButton"
+        app:layout_constraintEnd_toEndOf="@id/returnButton" />
 
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/bottomNavigation"
+    <Button
+        android:id="@+id/viewTab"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="@color/planner_white"
+        android:text="☷&#10;View"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/planner_navigation_background"
+        android:textColor="@color/planner_navigation_text"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toStartOf="@id/addTab"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintHorizontal_chainStyle="spread" />
 
-        <Button
-            android:id="@+id/viewTab"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="☷&#10;View"
-            android:textAllCaps="false"
-            android:backgroundTint="@color/planner_white"
-            android:textColor="@color/planner_teal" />
+    <Button
+        android:id="@+id/addTab"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:text="+&#10;Add"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/planner_navigation_background"
+        android:textColor="@color/planner_navigation_text"
+        app:layout_constraintBottom_toBottomOf="@id/viewTab"
+        app:layout_constraintStart_toEndOf="@id/viewTab"
+        app:layout_constraintEnd_toStartOf="@id/settingsTab"
+        app:layout_constraintHorizontal_weight="1" />
 
-        <Button
-            android:id="@+id/addTab"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:backgroundTint="@color/planner_white"
-            android:text="+&#10;Add"
-            android:textAllCaps="false"
-            android:textColor="@color/planner_teal" />
-
-        <Button
-            android:id="@+id/settingsTab"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:backgroundTint="@color/planner_white"
-            android:text="⚙&#10;Settings"
-            android:textAllCaps="false"
-            android:textColor="@color/planner_teal" />
-
-    </LinearLayout>
+    <Button
+        android:id="@+id/settingsTab"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:text="⚙&#10;Settings"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/planner_navigation_background"
+        android:textColor="@color/planner_navigation_text"
+        app:layout_constraintBottom_toBottomOf="@id/addTab"
+        app:layout_constraintStart_toEndOf="@id/addTab"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
