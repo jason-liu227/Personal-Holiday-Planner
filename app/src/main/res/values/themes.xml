@@ -14,4 +14,18 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
     </style>
+
+    <style name="Theme.PersonalHolidayPlanner.Starting"
+        parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">
+            @color/planner_splash_background
+        </item>
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/holiday_logo
+        </item>
+        <item name="postSplashScreenTheme">
+            @style/Theme.PersonalHolidayPlanner
+        </item>
+
+    </style>
 </resources>
