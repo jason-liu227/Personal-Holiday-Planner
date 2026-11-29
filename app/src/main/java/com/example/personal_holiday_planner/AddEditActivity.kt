@@ -66,6 +66,16 @@ class AddEditActivity : AppCompatActivity() {
                 imagePicker.launch(arrayOf("image/*"))
             }
 
+        // Start date picker
+        startDateInput.setOnClickListener {
+            showDatePicker(startDateInput)
+        }
+
+        // End date picker
+        endDateInput.setOnClickListener {
+            showDatePicker(endDateInput)
+        }
+
         val saveButton = findViewById<Button>(R.id.saveButton)
         val cancelButton = findViewById<Button>(R.id.cancelButton)
 
