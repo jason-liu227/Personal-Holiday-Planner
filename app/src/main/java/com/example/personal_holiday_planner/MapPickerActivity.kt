@@ -12,12 +12,24 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
 import timber.log.Timber
+import android.widget.TextView
+import android.net.Uri
+import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import com.example.personal_holiday_planner.services.WeatherService
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MapPickerActivity : AppCompatActivity() {
 
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
+
+    private lateinit var temperatureText: TextView
+    private var weatherJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +42,8 @@ class MapPickerActivity : AppCompatActivity() {
         setContentView(R.layout.activity_map_picker)
 
         map = findViewById(R.id.map)
+        temperatureText = findViewById(R.id.temperatureText)
+
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
 
@@ -78,6 +92,48 @@ class MapPickerActivity : AppCompatActivity() {
                 setResult(Activity.RESULT_OK, result)
                 finish()
             }
+
+        findViewById<TextView>(R.id.weatherAttribution)
+            .setOnClickListener {
+
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://open-meteo.com/")
+                )
+
+                startActivity(intent)
+            }
+    }
+
+    private fun loadWeather(point: GeoPoint) {
+
+        weatherJob?.cancel()
+
+        temperatureText.setText(R.string.weather_loading)
+
+        weatherJob = lifecycleScope.launch {
+
+            val temperature = withContext(Dispatchers.IO) {
+                WeatherService.getTemperature(
+                    point.latitude,
+                    point.longitude
+                )
+            }
+
+            if (temperature != null && temperature.isFinite()) {
+                temperatureText.text = getString(
+                    R.string.weather_temperature,
+                    temperature
+                )
+                Timber.d("Temperature displayed: $temperature")
+
+            } else {
+                temperatureText.setText(
+                    R.string.weather_unavailable
+                )
+                Timber.w("Temperature unavailable")
+            }
+        }
     }
 
     private fun setSelectedPoint(point: GeoPoint) {
@@ -103,6 +159,7 @@ class MapPickerActivity : AppCompatActivity() {
         Timber.d(
             "Location selected: ${point.latitude}, ${point.longitude}"
         )
+        loadWeather(point)
     }
 
     override fun onResume() {
