@@ -64,9 +64,9 @@
         android:text="@string/latitude"
         android:textColor="@color/planner_secondary"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/budgetText"
+        app:layout_constraintEnd_toEndOf="@id/budgetText"
         app:layout_constraintStart_toStartOf="@id/budgetText"
-        app:layout_constraintEnd_toEndOf="@id/budgetText" />
+        app:layout_constraintTop_toBottomOf="@id/budgetText" />
 
     <TextView
         android:id="@+id/longitudeText"
@@ -76,9 +76,34 @@
         android:text="@string/longitude"
         android:textColor="@color/planner_secondary"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/latitudeText"
-        app:layout_constraintStart_toStartOf="@id/latitudeText"
         app:layout_constraintEnd_toEndOf="@id/latitudeText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/latitudeText" />
+
+    <TextView
+        android:id="@+id/tripTemperatureText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/weather_loading"
+        android:textColor="@color/planner_navy"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/longitudeText"
+        app:layout_constraintStart_toStartOf="@id/longitudeText"
+        app:layout_constraintEnd_toEndOf="@id/longitudeText" />
+
+    <TextView
+        android:id="@+id/tripWeatherAttribution"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/weather_attribution"
+        android:textColor="@color/planner_secondary"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/tripTemperatureText"
+        app:layout_constraintStart_toStartOf="@id/tripTemperatureText"
+        app:layout_constraintEnd_toEndOf="@id/tripTemperatureText"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

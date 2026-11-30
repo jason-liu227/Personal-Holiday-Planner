@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.personal_holiday_planner.models.TripModel
 import timber.log.Timber
+import androidx.lifecycle.lifecycleScope
 
 class TripListActivity : AppCompatActivity() {
 
@@ -31,16 +32,14 @@ class TripListActivity : AppCompatActivity() {
                 override fun onTripClick(trip: TripModel) {
                     editTrip(trip)
                 }
-
                 override fun onTripLongClick(
                     trip: TripModel
                 ): Boolean {
-
                     confirmDelete(trip)
-
                     return true
                 }
-            }
+            },
+            scope = lifecycleScope
         )
 
         recyclerView.adapter = adapter
