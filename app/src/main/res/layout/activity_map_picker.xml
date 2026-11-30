@@ -15,9 +15,36 @@
         android:layout_height="0dp"
         android:layout_marginBottom="16dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/confirmLocationButton"
+        app:layout_constraintBottom_toTopOf="@id/temperatureText"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/temperatureText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/weather_select_location"
+        android:textColor="@color/planner_navy"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        app:layout_constraintBottom_toTopOf="@id/weatherAttribution"
+        app:layout_constraintStart_toStartOf="@id/map"
+        app:layout_constraintEnd_toEndOf="@id/map" />
+
+    <TextView
+        android:id="@+id/weatherAttribution"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/weather_attribution"
+        android:textColor="@color/planner_secondary"
+        android:textSize="12sp"
+        android:gravity="center"
+        app:layout_constraintBottom_toTopOf="@id/confirmLocationButton"
+        app:layout_constraintStart_toStartOf="@id/temperatureText"
+        app:layout_constraintEnd_toEndOf="@id/temperatureText" />
 
     <Button
         android:id="@+id/confirmLocationButton"
@@ -27,8 +54,8 @@
         android:text="@string/use_this_location"
         android:textColor="@color/planner_white"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="@id/map"
-        app:layout_constraintEnd_toEndOf="@id/map"
+        app:layout_constraintStart_toStartOf="@id/weatherAttribution"
+        app:layout_constraintEnd_toEndOf="@id/weatherAttribution"
         tools:ignore="VisualLintButtonSize" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

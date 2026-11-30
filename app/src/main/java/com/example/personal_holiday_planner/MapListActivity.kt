@@ -16,6 +16,12 @@ import android.widget.Button
 import timber.log.Timber
 import org.osmdroid.util.BoundingBox
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import com.example.personal_holiday_planner.services.WeatherService
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MapListActivity : AppCompatActivity() {
 
@@ -25,6 +31,9 @@ class MapListActivity : AppCompatActivity() {
     private lateinit var imgPlace: ImageView
     private var selectedTrip: TripModel? = null
     private lateinit var editTripButton: Button
+
+    private lateinit var temperatureText: TextView
+    private var weatherJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +56,18 @@ class MapListActivity : AppCompatActivity() {
 
         // Show map attribution
         mapView.overlays.add(CopyrightOverlay(this))
+
+        //Weather attribution
+        temperatureText = findViewById(R.id.mapTemperatureText)
+
+        findViewById<TextView>(R.id.mapWeatherAttribution)
+            .setOnClickListener {
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://open-meteo.com/")
+                )
+                startActivity(intent)
+            }
 
         loadMarkers()
 
@@ -72,6 +93,10 @@ class MapListActivity : AppCompatActivity() {
     }
 
     private fun loadMarkers() {
+
+        //Clear temp when marker refreshed
+        weatherJob?.cancel()
+        temperatureText.text = ""
 
         // Remove existing markers
         mapView.overlays.removeAll { it is Marker }
@@ -149,6 +174,40 @@ class MapListActivity : AppCompatActivity() {
         mapView.invalidate()
     }
 
+    private fun loadWeather(trip: TripModel) {
+
+        weatherJob?.cancel()
+
+        temperatureText.setText(R.string.weather_loading)
+
+        weatherJob = lifecycleScope.launch {
+
+            val temperature = withContext(Dispatchers.IO) {
+                WeatherService.getTemperature(
+                    trip.latitude,
+                    trip.longitude
+                )
+            }
+
+            if (temperature != null && temperature.isFinite()) {
+                temperatureText.text = getString(
+                    R.string.weather_temperature,
+                    temperature
+                )
+                Timber.d(
+                    "Temperature retrieved for ${trip.destination}: $temperature"
+                )
+            } else {
+                temperatureText.setText(
+                    R.string.weather_unavailable
+                )
+                Timber.w(
+                    "Temperature unavailable for ${trip.destination}"
+                )
+            }
+        }
+    }
+
     private fun displayTrip(trip: TripModel) {
 
         selectedTrip = trip
@@ -167,7 +226,7 @@ class MapListActivity : AppCompatActivity() {
         } else {
             imgPlace.setImageDrawable(null)
         }
-
+        loadWeather(trip)
         Timber.d("Selected holiday: ${trip.destination}")
     }
 

@@ -38,4 +38,10 @@
     <string name="selected_holiday_image">Selected holiday image</string>
     <string name="edit_holiday">Edit Holiday</string>
 
+    <string name="weather_loading">Loading temperature...</string>
+    <string name="weather_unavailable">Temperature unavailable</string>
+    <string name="weather_select_location">Select a location to view temperature</string>
+    <string name="weather_temperature">Current temperature: %1$.1f°C</string>
+    <string name="weather_attribution">Weather data by Open-Meteo</string>
+
 </resources>
